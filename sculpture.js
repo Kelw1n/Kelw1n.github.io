@@ -108,15 +108,34 @@ const scene=document.querySelector('#sculpture');
 const poster=scene.querySelector('img');
 const canvas=scene.querySelector('canvas');
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-const shades=[[.07,.27,1],[1,.26,.04],[.58,.14,1],[.03,.66,.42]];
-const choices=[...document.querySelectorAll('.shapes button')];
+const shades=[[.078,.275,1],[1,.26,.04],[.58,.14,1],[.03,.66,.42]];
+const cssAccents=['#1446ff','rgb(255,66,10)','rgb(148,36,255)','rgb(8,168,107)'];
+const choices=[...document.querySelectorAll('.shapes [data-shape]')];
+const accentBtn=document.querySelector('#accentBtn');
 const names=['knot','bloom','wave'];
+
 let shade=0,mode=0,selectMode=null;
+try{
+  const savedAccent=Number(localStorage.accent);
+  if(Number.isInteger(savedAccent)&&savedAccent>=0&&savedAccent<shades.length)shade=savedAccent;
+  const savedShape=Number(localStorage.shape);
+  if(Number.isInteger(savedShape)&&savedShape>=0&&savedShape<names.length)mode=savedShape;
+}catch{}
+
+function applyAccent(index){
+  document.documentElement.style.setProperty('--accent',cssAccents[index]);
+  poster.style.filter='hue-rotate('+[0,148,47,-78][index]+'deg)';
+}
+applyAccent(shade);
+choices.forEach((b,i)=>b.setAttribute('aria-pressed',mode===i));
+if(mode)poster.src=names[mode]+'.webp';
+
 choices.forEach((button,index)=>button.onclick=()=>{
   if(index===mode)return;
   mode=index;
   choices.forEach((b,i)=>b.setAttribute('aria-pressed',mode===i));
   poster.src=names[mode]+'.webp';
+  try{localStorage.shape=mode}catch{}
   selectMode?.();
   animate?.();
 });
@@ -131,13 +150,13 @@ let spin=0,pitch=0,grab,force=0,turn=0,lift=0,px=0,py=0;
 let animate=null,changed=false;
 function shiftColor(){
   shade=(shade+1)%shades.length;
-  const [r,g,b]=shades[shade].map(c=>Math.round(c*255));
-  document.documentElement.style.setProperty('--accent','rgb('+r+','+g+','+b+')');
-  poster.style.filter='hue-rotate('+[0,148,47,-78][shade]+'deg)';
+  applyAccent(shade);
+  try{localStorage.accent=shade}catch{}
   if(!reducedMotion.matches)force+=.008;
   animate?.();
 }
 scene.onclick=e=>{if(!changed||!e.detail)shiftColor();changed=false};
+if(accentBtn)accentBtn.addEventListener('click',shiftColor);
 scene.onpointerdown=e=>{
   if(e.button!==0||!e.isPrimary)return;
   scene.setPointerCapture(e.pointerId);
@@ -217,7 +236,7 @@ function setup(){
   const narrow=innerWidth<700;
   const knot=mesh(narrow?320:448,narrow?60:76),ball=mesh(48,28);
   const centers=new Float32Array(96);
-  const blend=[1,0,0];
+  const blend=[mode===0?1:0,mode===1?1:0,mode===2?1:0];
   let from=[...blend],startTime=-2000,dirty=true;
   selectMode=()=>{from=[...blend];startTime=performance.now();dirty=true};
   function shapeMix(now,reduce){
@@ -232,7 +251,7 @@ function setup(){
     return Math.sin(progress*Math.PI);
   }
   let frame=0,last=0,elapsed=0,visible=true,scale=1,slow=0;
-  const color=[...shades[0]];
+  const color=[...shades[shade]];
   function draw(now){
     frame=0;
     if(document.hidden||!visible||document.querySelector("dialog[open],nav.open")||gl.isContextLost()){last=0;return}
@@ -325,7 +344,6 @@ function turntable(){
   selectMode=()=>{
     layer.style.visibility='hidden';
     scene.classList.remove('rendered');
-
     animate=null;
     sheet.src=mode?'turn-'+names[mode]+'.webp':'turn.webp';
   };

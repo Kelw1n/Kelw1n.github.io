@@ -5,93 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kelw1n — разработчик приложений</title>
 <meta name="description" content="Проекты Kelw1n для iOS, Android, Windows и веба. STRAIN, 404-UPK, TweakGrid и Zapret UI.">
-<link rel="icon" href="mark.svg">
-<link rel="preload" href="manrope.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="knot.webp" as="image">
-<link rel="stylesheet" href="style.css">
-<script>try{if(localStorage.theme==='night')document.documentElement.classList.add('night')}catch{}</script>
-<script defer src="app.js"></script>
-<script defer src="sculpture.js"></script>
+<link rel="canonical" href="https://kelw1n.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kelw1n.github.io/">
+<meta property="og:title" content="Kelw1n — разработчик приложений">
+<meta property="og:description" content="Проекты для iOS, Android, Windows и веба: STRAIN, 404-UPK, TweakGrid и Zapret UI.">
+<meta property="og:image" content="https://kelw1n.github.io/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="refresh" content="0; url=../">
+<script>location.replace('../' + location.search + location.hash);</script>
 </head>
-<body>
-<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
-<symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.77 3.24c.78-.3 1.35.19 1.15 1.24l-3.4 16.03c-.23 1.14-.92 1.42-1.86.88l-5.17-3.81-2.5 2.4c-.28.28-.5.51-1.01.51l.36-5.26L18.9 6.6c.42-.37-.09-.58-.64-.22L6.45 13.82l-5.09-1.6c-1.1-.34-1.12-1.09.23-1.61z"/></symbol>
-<symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.8 11.8 0 0 0-3.73 23c.6.1.82-.26.82-.58v-2.3c-3.33.72-4.03-1.41-4.03-1.41-.54-1.39-1.33-1.76-1.33-1.76-1.1-.74.08-.73.08-.73 1.2.08 1.84 1.23 1.84 1.23 1.07 1.83 2.8 1.3 3.48 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.91 0-1.31.47-2.38 1.23-3.22-.12-.31-.53-1.53.12-3.18 0 0 1-.32 3.3 1.23a11.4 11.4 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.59-2.8 5.6-5.48 5.9.43.38.82 1.11.82 2.25v3.34c0 .32.22.69.83.57A11.8 11.8 0 0 0 12 .5Z"/></symbol>
-<symbol id="star" viewBox="0 0 64 64"><path d="M32 0v64M0 32h64M9.37 9.37l45.26 45.26m0-45.26L9.37 54.63" stroke="currentColor" stroke-width="10"/></symbol>
-<symbol id="grid" viewBox="0 0 20 20" fill="currentColor"><rect x="1" y="1" width="7.5" height="7.5" rx="1.25"/><rect x="11.5" y="1" width="7.5" height="7.5" rx="1.25"/><rect x="1" y="11.5" width="7.5" height="7.5" rx="1.25"/><rect x="11.5" y="11.5" width="7.5" height="7.5" rx="1.25"/></symbol>
-</svg>
-<header>
-  <a class="brand" href="#home" aria-label="Kelw1n, главная" data-magnet><img src="mark.svg" alt=""></a>
-  <div class="toplinks"><a href="#projects">Проекты</a><a href="#about">Обо мне</a><a href="#contact">Контакты</a></div>
-</header>
-<button id="menu" aria-label="Меню" aria-controls="links" aria-expanded="false" data-magnet><i></i><i></i></button>
-<div class="scrim"></div>
-<nav id="links" inert aria-label="Навигация">
-  <div class="navBody">
-    <div class="sub">Навигация</div>
-    <a href="#home">Главная</a>
-    <a href="#projects">Проекты</a>
-    <a href="#about">Обо мне</a>
-    <a href="#contact">Контакты</a>
-    <div class="socials"><a href="https://github.com/Kelw1n" target="_blank" rel="noopener">GitHub</a><a href="https://t.me/keIw1n" target="_blank" rel="noopener">Telegram</a></div>
-  </div>
-</nav>
-<main>
-<section class="hero" id="home">
-  <div class="intro">
-    <h1 aria-label="Kelw1n"><span aria-hidden="true"><b style="--i:0">K</b><b style="--i:1">e</b><b style="--i:2">l</b><b style="--i:3">w</b><b style="--i:4">1</b><b style="--i:5">n</b></span><svg aria-hidden="true"><use href="#star"/></svg></h1>
-    <p>Разработчик приложений<br>и веб-сервисов</p>
-    <a class="btn solid" href="#projects" data-magnet><svg><use href="#grid"/></svg><span>Мои проекты</span></a>
-  </div>
-  <div class="model">
-    <button id="sculpture" aria-label="Хромированная скульптура. Нажмите для смены цвета, вращайте перетаскиванием или клавишами со стрелками.">
-      <img src="knot.webp" alt="" draggable="false" fetchpriority="high"><canvas aria-hidden="true"></canvas>
-    </button>
-  </div>
-  <div class="base">
-    <a href="#projects" class="scroll" aria-label="Листайте вниз к проектам"><i></i>Листайте вниз</a>
-    <div class="shapes" role="group" aria-label="Форма скульптуры">
-      <button aria-pressed="true" aria-label="Узел" title="Узел"><img src="knot-icon.webp" alt=""></button>
-      <button aria-pressed="false" aria-label="Цветок" title="Цветок"><img src="bloom-icon.webp" alt=""></button>
-      <button aria-pressed="false" aria-label="Кольцо" title="Кольцо"><img src="wave-icon.webp" alt=""></button>
-    </div>
-    <div class="settings">
-      <button id="sound" aria-label="Звук" aria-pressed="false"><span class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Звук выкл.</span></button>
-      <button id="theme" aria-label="Тёмная тема" aria-pressed="false" data-magnet><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
-    </div>
-  </div>
-</section>
-<section class="section" id="projects">
-  <div class="sectionHead">
-    <h2>Проекты<sup>4</sup></h2>
-    <div class="modes" role="group" aria-label="Вид проектов">
-      <button id="tiles" aria-label="Сетка" aria-pressed="true" data-magnet><svg><use href="#grid"/></svg></button>
-      <button id="list" aria-label="Список" aria-pressed="false" data-magnet><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M1 5h22M1 12h22M1 19h22"/></svg></button>
-    </div>
-  </div>
-  <div class="cards"></div>
-  <div class="more"><a class="btn outline" href="https://github.com/Kelw1n?tab=repositories" target="_blank" rel="noopener" data-magnet><svg><use href="#gh"/></svg>Все репозитории</a></div>
-</section>
-<section id="about" class="section">
-  <div class="sub"><svg><use href="#star"/></svg>Обо мне</div>
-  <h2>Я Kelw1n. Делаю приложения, которыми пользуюсь сам.</h2>
-  <div class="story">
-    <div class="langs"><span>C++</span><span>Swift</span><span>Python</span></div>
-    <p>В зале я хочу открыть план и сразу понять, какой вес поставить на штангу. Поэтому в STRAIN прямо во время тренировки можно посмотреть разминку и раскладку блинов.</p>
-    <p>В колледже мы с командой сделали 404-UPK. Если в аудитории сломался проектор, достаточно отсканировать код на двери. Кабинет уже выбран, остаётся описать проблему.</p>
-  </div>
-</section>
-</main>
-<footer id="contact">
-  <div class="sub">Контакты</div>
-  <h2>На связи<svg><use href="#star"/></svg></h2>
-  <div class="contactLinks">
-    <a class="btn" href="https://t.me/keIw1n" target="_blank" rel="noopener" data-magnet><svg><use href="#tg"/></svg>Telegram</a>
-    <a class="btn outline" href="https://github.com/Kelw1n" target="_blank" rel="noopener" data-magnet><svg><use href="#gh"/></svg>GitHub</a>
-  </div>
-  <div class="end"><a href="#home">© Kelw1n</a><a href="#home">Наверх</a></div>
-</footer>
-<dialog aria-labelledby="name"><button class="close" aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m5 5 14 14m0-14L5 19"/></svg></button><div id="detail"></div></dialog>
-<div id="pointer" aria-hidden="true"></div>
-<div id="preview" aria-hidden="true"></div>
-</body></html>
+<body><p><a href="../">Перейти на главную — kelw1n.github.io</a></p></body>
+</html>
