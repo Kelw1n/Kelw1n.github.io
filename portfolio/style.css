@@ -25,11 +25,8 @@ header{position:absolute;z-index:3;top:var(--edge);left:var(--pad);right:calc(va
 #menu[aria-expanded=true] i:first-child{transform:translateY(3.85px) rotate(45deg)}
 #menu[aria-expanded=true] i:last-child{transform:translateY(-3.85px) rotate(-45deg)}
 .scrim{position:fixed;inset:0;z-index:9;background:#080b1670;opacity:0;visibility:hidden;transition:.62s}
-nav{position:fixed;right:0;top:0;bottom:0;z-index:10;color:white;background:#151619;width:min(100%,max(43vw,550px));transform:translateX(110%);transition:transform .83s var(--slide);visibility:hidden;transition-property:transform,visibility}
-nav:before{content:'';position:absolute;background:inherit;width:44%;border-radius:100%;height:100%;left:0;transform:scaleX(.01);transition:transform .85s var(--slide)}
+nav{position:fixed;right:0;top:0;bottom:0;z-index:10;color:white;background:#151619;width:min(100%,max(43vw,550px));transform:translateX(100%);transition:transform .83s var(--slide),visibility .83s;visibility:hidden}
 nav.open,.scrim:has(+nav.open){transform:none;visibility:visible;opacity:1}
-nav.open:before{animation:bend .83s var(--slide)}
-@keyframes bend{0%,100%{transform:scaleX(0)}50%{transform:translateX(-60%)}}
 .navBody{padding:clamp(100px,16svh,180px) 13% 8%;height:100%;overflow:auto;position:relative;display:flex;flex-direction:column}
 .navBody>.sub{color:#aaa;border-bottom:1px solid #ffffff36;padding-bottom:24px;margin-bottom:28px}
 .navBody>a{width:fit-content;font-size:clamp(2.4rem,min(5vw,8svh),6.2rem);line-height:1.22;letter-spacing:-.045em;font-weight:520;position:relative;transform:translateX(100px);transition:transform .72s var(--ease) .15s,translate .6s var(--ease)}
