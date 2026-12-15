@@ -1,6 +1,9 @@
 (() => {
+const lite=innerWidth<760||matchMedia('(pointer: coarse)').matches;
 const vertex = `#version 300 es
 precision highp float;
+#define AO_STEP ${lite?2:1}
+#define AO_GAIN ${lite?'.86':'.43'}
 in vec2 uv;
 uniform vec3 angles;
 uniform float time;
@@ -51,12 +54,12 @@ void main(){
     normal=orient(n);
     position=orient(p);
     float occlusion=0.;
-    for(int i=0;i<32;i++){
+    for(int i=0;i<32;i+=AO_STEP){
       vec3 delta=centers[i]-p;
       float d=length(delta);
       occlusion+=max(0.,dot(n,delta)/d+.1)/(d*d+.06);
     }
-    ao=exp(-occlusion*.43);
+    ao=exp(-occlusion*AO_GAIN);
   }
   float w=1.-position.z*.034;
   gl_Position=vec4(position.xy/4.24,-position.z*.14,w);
@@ -233,8 +236,10 @@ function setup(){
       gl.drawElements(gl.TRIANGLES,triangles.length,gl.UNSIGNED_SHORT,0);
     };
   }
-  const narrow=innerWidth<700;
-  const knot=mesh(narrow?320:448,narrow?60:76),ball=mesh(48,28);
+  const knot=mesh(lite?180:448,lite?36:76),ball=mesh(lite?28:48,lite?18:28);
+  let sceneWidth=scene.clientWidth||320;
+  const ro=window.ResizeObserver?new ResizeObserver(entries=>{sceneWidth=entries[0].contentRect.width||sceneWidth;animate?.()}):null;
+  ro?.observe(scene);
   const centers=new Float32Array(96);
   const blend=[mode===0?1:0,mode===1?1:0,mode===2?1:0];
   let from=[...blend],startTime=-2000,dirty=true;
@@ -252,17 +257,19 @@ function setup(){
   }
   let frame=0,last=0,elapsed=0,visible=true,scale=1,slow=0;
   const color=[...shades[shade]];
+  const maxDpr=lite?1.5:1.85,maxBuf=lite?720:1280;
   function draw(now){
     frame=0;
     if(document.hidden||!visible||document.querySelector("dialog[open],nav.open")||gl.isContextLost()){last=0;return}
     const reduce=reducedMotion.matches;
+    if(lite&&!reduce&&last&&now-last<14){animate();return}
     const delta=last?limit(now-last,1,55):16;
     if(!reduce){
       slow=limit(slow+(delta>35?2:-1),0,36);
       if(slow>=34 && scale>.6){scale*=.78;slow=0}
     }
     last=now;
-    const size=Math.round(Math.min(scene.clientWidth*Math.min(devicePixelRatio,1.85),1280)*scale);
+    const size=Math.round(Math.min(sceneWidth*Math.min(devicePixelRatio,maxDpr),maxBuf)*scale);
     if(!size)return;
     if(canvas.width!==size){
       canvas.width=canvas.height=size;
@@ -280,7 +287,7 @@ function setup(){
     lift+=(pitch+(reduce?0:py)-lift)*follow;
     color.forEach((v,i)=>color[i]+=(shades[shade][i]-v)*follow);
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    const scroll=reduce?0:Math.min(1,scrollY/innerHeight);
+    const scroll=(reduce||lite)?0:Math.min(1,scrollY/innerHeight);
     const pulse=shapeMix(now,reduce);
     gl.uniform1f(u.time,t);
     gl.uniform1f(u.night,document.documentElement.classList.contains('night')?1:0);
@@ -302,7 +309,7 @@ function setup(){
   state.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   canvas.addEventListener('webglcontextlost',e=>{
     e.preventDefault();
-    observer.disconnect();state.disconnect();cancelAnimationFrame(frame);
+    observer.disconnect();state.disconnect();ro?.disconnect();cancelAnimationFrame(frame);
     reducedMotion.removeEventListener('change',animate);
     window.removeEventListener('resize',animate);
     document.removeEventListener('visibilitychange',animate);

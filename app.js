@@ -521,14 +521,22 @@ theme.onclick = ()=>{
   try{localStorage.theme=night?'night':'day'}catch{}
 };
 
-const reveal=new IntersectionObserver(entries=>{
-  for(const entry of entries){
-    if(!entry.isIntersecting)continue;
-    reveal.unobserve(entry.target);
-    if(!reduced.matches)entry.target.animate([{opacity:0,translate:'0 26px'},{opacity:1,translate:'0 0'}],{duration:760,easing:'cubic-bezier(.16,1,.3,1)'});
+const revealTargets=document.querySelectorAll('.card,.section h2,#about p,footer h2,.contactLinks');
+if(!reduced.matches){
+  const reveal=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue;
+      reveal.unobserve(entry.target);
+      entry.target.classList.add('shown');
+    }
+  },{rootMargin:'0px 0px 90px 0px',threshold:.01});
+  for(const el of revealTargets){
+    if(el.getBoundingClientRect().top>innerHeight*.95){
+      el.classList.add('reveal');
+      reveal.observe(el);
+    }
   }
-});
-document.querySelectorAll('.card,.section h2,#about p,footer h2,.contactLinks').forEach(el=>reveal.observe(el));
+}
 
 // Filtered noise with slow changes in wind intensity.
 let audio, volume, playing=false, pauseTimer;
@@ -688,19 +696,44 @@ for(const button of document.querySelectorAll('[data-magnet]')){
 }
 
 const hero=$('.hero'),intro=$('.intro'),footer=$('footer'),model=$('.model');
-function onScroll(){
-  const p=Math.min(1,Math.max(0,scrollY/hero.clientHeight));
-  document.body.classList.toggle('deep',p>.77);
-  const end=Math.min(1,Math.max(0,1-footer.getBoundingClientRect().top/innerHeight));
-  footer.style.setProperty('--arc',reduced.matches?'0px':(1-end)*7+'vw');
-  intro.style.transform=reduced.matches?'':'translate3d(0,'+p*hero.clientHeight*.17+'px,0)';
-  intro.style.opacity=reduced.matches?'1':Math.min(1,(1-p)*1.6);
-  model.style.transform=reduced.matches?'':'translate3d(0,'+p*hero.clientHeight*.09+'px,0)';
+let heroH=hero.clientHeight,winH=innerHeight,footerNear=false,scrollRaf=0,lastDeep=false;
+const footerObs=new IntersectionObserver(([e])=>{footerNear=e.isIntersecting;if(footerNear)scheduleScroll()},{rootMargin:'260px 0px'});
+footerObs.observe(footer);
+function measureLayout(){
+  heroH=hero.clientHeight||1;
+  winH=innerHeight||1;
+  scheduleScroll();
 }
-window.addEventListener('scroll',onScroll,{passive:true});
-window.addEventListener('resize',onScroll);
-reduced.addEventListener('change',onScroll);
-onScroll();
+function applyScroll(){
+  scrollRaf=0;
+  const p=Math.min(1,Math.max(0,scrollY/heroH));
+  const deep=p>.77;
+  if(deep!==lastDeep){
+    lastDeep=deep;
+    document.body.classList.toggle('deep',deep);
+  }
+  if(footerNear){
+    const end=Math.min(1,Math.max(0,1-footer.getBoundingClientRect().top/winH));
+    footer.style.setProperty('--arc',reduced.matches?'0':(1-end).toFixed(4));
+  }
+  const desktopParallax=!reduced.matches&&precise.matches&&innerWidth>760&&innerWidth/winH>10/11;
+  if(desktopParallax){
+    intro.style.transform='translate3d(0,'+(p*heroH*.17).toFixed(1)+'px,0)';
+    intro.style.opacity=Math.min(1,(1-p)*1.6).toFixed(3);
+    model.style.transform='translate3d(0,'+(p*heroH*.09).toFixed(1)+'px,0)';
+  }else if(intro.style.transform||intro.style.opacity||model.style.transform){
+    intro.style.transform='';
+    intro.style.opacity='';
+    model.style.transform='';
+  }
+}
+function scheduleScroll(){
+  if(!scrollRaf)scrollRaf=requestAnimationFrame(applyScroll);
+}
+window.addEventListener('scroll',scheduleScroll,{passive:true});
+window.addEventListener('resize',measureLayout,{passive:true});
+reduced.addEventListener('change',measureLayout);
+measureLayout();
 
 applyLanguage(lang);
 restoreProject();
